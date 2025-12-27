@@ -1,0 +1,21 @@
+const express = require("express");
+const cors = require("cors");
+const app = express();
+
+app.use(cors());
+
+app.get("/like", (req, res) => {
+  let uid = req.query.uid;
+  let server = req.query.server_name;
+
+  if (!uid || !server) return res.json({ error: "uid & server_name missing" });
+
+  return res.json({
+    message: "Like request received",
+    uid,
+    server,
+    status: "success"
+  });
+});
+
+app.listen(3000, () => console.log("API Running on 3000"));
